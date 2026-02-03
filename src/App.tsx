@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from './components/Button'
+import { ConfirmButton } from './components/ConfirmButton'
 
 function App() {
   const [loading, setLoading] = useState(false)
@@ -26,9 +27,13 @@ function App() {
             Secondary Action
           </Button>
 
-          <Button variant="danger" onClick={() => alert('Deleted!')}>
+          <ConfirmButton
+            variant="danger"
+            onConfirm={() => alert('Deleted!')}
+            confirmLabel="Are you sure?"
+          >
             Delete Item
-          </Button>
+          </ConfirmButton>
 
           <Button disabled>
             Disabled State
